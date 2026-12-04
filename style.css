@@ -276,7 +276,7 @@ body.ready .hero .reveal-up{opacity:1;transform:none}
 
 /* 01 stickers */
 .stickers{position:relative;overflow:hidden;padding:0;height:clamp(700px,72vw,980px);border-radius:28px}
-.stk{position:absolute;width:var(--s,160px);aspect-ratio:1;border-radius:var(--r,22%);background:#fff;padding:8px;cursor:grab;touch-action:none;user-select:none;
+.stk{position:absolute;width:var(--s,160px);aspect-ratio:1;border-radius:var(--r,22%);background:#fff;padding:8px;cursor:grab;touch-action:manipulation;user-select:none;
   box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 16px -8px rgba(0,0,0,.35);transform:translate(var(--x),var(--y)) rotate(var(--rot)) scale(var(--sc,1));
   transition:transform .9s var(--spring),box-shadow .3s;will-change:transform}
 .stk img{width:100%;height:100%;object-fit:contain;border-radius:calc(var(--r,22%) - 4%);pointer-events:none;background:#fff}
@@ -285,6 +285,8 @@ body.ready .hero .reveal-up{opacity:1;transform:none}
 .stk:hover{--sc:1.06;box-shadow:0 20px 30px -12px rgba(0,0,0,.45)}
 .stk.drag{cursor:grabbing;transition:box-shadow .3s;--sc:1.12;box-shadow:0 40px 50px -16px rgba(0,0,0,.5)}
 .stickers.hidden-init .stk{--sc:0}
+/* only mouse/pen can drag stickers; on touch screens let the page scroll over them */
+@media (pointer:fine){.stk{touch-action:none}}
 
 /* 02 posters wall: free horizontal swipe */
 .room-posters{max-width:none;padding-left:0;padding-right:0}
