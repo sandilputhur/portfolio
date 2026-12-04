@@ -205,23 +205,25 @@ function scatter(animate) {
   const W = stickersEl.clientWidth;
   const cols = W > 1100 ? 7 : W > 760 ? 6 : W > 520 ? 4 : 3;
   const rows = Math.ceil(stickerEls.length / cols);
-  const cw = W / cols, ch = cw * .9;
+  const cw = W / cols, ch = cw * (W <= 560 ? 1 : .9);
   const H = rows * ch + 30;
   stickersEl.style.height = H + 'px';
   const order = [...stickerEls.keys()].sort(() => Math.random() - .5);
   order.forEach((idx, k) => {
     const el = stickerEls[idx];
     const c = k % cols, r = Math.floor(k / cols);
-    const s = Math.min(cw, ch) * rand(.8, .92);
+    const tidy = W <= 560; // phones: a neat grid instead of a loose pile
+    const s = Math.min(cw, ch) * (tidy ? .8 : rand(.8, .92));
     const shapes = ['18%', '22%', '26%'];
     const m = s * .12; // room for the tilt, so corners never poke past the board
-    const x = clamp(c * cw + (cw - s) / 2 + rand(-.12, .12) * cw, m, W - s - m);
-    const y = clamp(r * ch + (ch - s) / 2 + rand(-.1, .1) * ch, m, H - s - m);
+    const jx = tidy ? 0 : rand(-.12, .12), jy = tidy ? 0 : rand(-.1, .1);
+    const x = clamp(c * cw + (cw - s) / 2 + jx * cw, m, W - s - m);
+    const y = clamp(r * ch + (ch - s) / 2 + jy * ch, m, H - s - m);
     el.style.setProperty('--s', s + 'px');
     el.style.setProperty('--r', shapes[Math.floor(rand(0, shapes.length))]);
     el.style.setProperty('--x', x + 'px');
     el.style.setProperty('--y', y + 'px');
-    el.style.setProperty('--rot', rand(-9, 9).toFixed(1) + 'deg');
+    el.style.setProperty('--rot', (tidy ? (k % 2 ? 3 : -3) : rand(-9, 9)).toFixed(1) + 'deg');
     el.style.zIndex = 1 + Math.floor(rand(0, 9));
     if (animate) { el.style.transitionDelay = (k * .025) + 's'; setTimeout(() => el.style.transitionDelay = '', 1600); }
   });

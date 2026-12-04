@@ -524,3 +524,27 @@ body.ready .hero .reveal-up{opacity:1;transform:none}
 }
 @keyframes scrollsite-m{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + min(70svh,560px)))}}
 @media (max-width:640px){.browser-view img{animation-name:scrollsite-m}}
+
+/* ---------- phone: tidy Studio intro, category grid, logo grid ---------- */
+@media (max-width:640px){
+  .studio{padding-top:90px}
+  .studio-title{font-size:min(10.2vw,62px);letter-spacing:-.04em}
+  .studio-sub{font-size:14px;max-width:300px;margin-top:14px}
+  .polaroids{height:auto;aspect-ratio:340/215;width:100%;max-width:360px;margin:26px auto 0}
+  .pol{width:31%;padding:6px 6px 22px}
+  .pol::before{width:46px;height:16px;top:-8px}
+  .pol.p1{left:1.5%}
+  .pol.p2{left:34.5%}
+  .pol.p3{left:67.5%}
+  .pol.p4{display:none}
+  .polaroids.in-view .p1{transform:translateY(2%) rotate(-7deg)}
+  .polaroids.in-view .p2{transform:translateY(-6%) rotate(0deg)}
+  .polaroids.in-view .p3{transform:translateY(2%) rotate(7deg)}
+  .rooms-wrap{position:static;padding:30px var(--pad) 0}
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;padding:6px;border-radius:22px;overflow:visible}
+  .rooms a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:15px;background:rgba(255,255,255,.55);font-size:13px;text-align:center}
+  .rooms a sup{font-size:10px;margin:0;opacity:.55;line-height:1}
+  .rooms a.on{background:var(--accent)}
+  .rooms-blob{display:none}
+  .room{padding-top:64px}
+}
